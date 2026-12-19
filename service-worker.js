@@ -3,7 +3,7 @@
    Cache-first offline support for the app shell + CDN libs
    ========================================================== */
 
-const CACHE_NAME = "calc-v2";
+const CACHE_NAME = "calc-v3";
 
 const urlsToCache = [
   "./",

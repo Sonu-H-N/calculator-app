@@ -416,7 +416,7 @@ h1 {
 /* ---- Tools ---- */
 .tools {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     margin-top: 16px;
 }
@@ -449,6 +449,70 @@ h1 {
     color: var(--text);
     background: var(--surface);
     transform: translateY(-2px);
+}
+
+/* ---- Unit Converter ---- */
+.unit-converter {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    animation: slideUp 0.3s ease;
+}
+
+.unit-converter.open { display: block; }
+
+.unit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.unit-field input,
+.unit-field select {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: 12px var(--mono);
+}
+
+.unit-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.unit-convert-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius);
+    color: #0a0a0f;
+    font: 500 11px var(--mono);
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.unit-result {
+    display: block;
+    min-height: 18px;
+    margin-top: 12px;
+    color: var(--accent);
+    font-size: 12px;
+    overflow-wrap: anywhere;
 }
 
 /* ---- Graph ---- */

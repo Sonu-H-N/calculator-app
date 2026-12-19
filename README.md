@@ -12,6 +12,7 @@
 - **Calculator core:** Basic arithmetic, scientific functions, safe Math.js expression evaluation, live previews, and DEG/RAD angle modes.
 - **AI Solve:** Client-side step-by-step explanations for quadratic, percentage, power, trigonometric, and general arithmetic expressions.
 - **Graph plotting:** Plot expressions containing `x` from −10 to 10 with an interactive Chart.js graph.
+- **Unit converter:** Convert length, mass, volume, and temperature units offline.
 - **Currency converter:** Convert USD to INR using live ExchangeRate-API rates.
 - **Voice input:** Enter expressions naturally, such as “twelve plus forty-five” or “sine of thirty”.
 - **Memory functions:** M+, M−, MR, and MC with a visible memory indicator.
@@ -89,7 +90,6 @@ Open `http://localhost:8080` in your browser when using the Python server.
 
 ## 🔮 Possible Extensions
 
-- Unit conversion for length, weight, and temperature
 - More graph customization, including ranges, colours, and multiple functions
 - Multi-currency support for EUR, GBP, JPY, and more
 - Cloud history synchronization

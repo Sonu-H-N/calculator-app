@@ -45,6 +45,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let isDegree      = true;
     let chartInstance = null;
+    const unitDefinitions = {
+        length: [
+            { id: "m", label: "Meters (m)", factor: 1 },
+            { id: "km", label: "Kilometers (km)", factor: 1000 },
+            { id: "cm", label: "Centimeters (cm)", factor: 0.01 },
+            { id: "mm", label: "Millimeters (mm)", factor: 0.001 },
+            { id: "mi", label: "Miles (mi)", factor: 1609.344 },
+            { id: "yd", label: "Yards (yd)", factor: 0.9144 },
+            { id: "ft", label: "Feet (ft)", factor: 0.3048 },
+            { id: "in", label: "Inches (in)", factor: 0.0254 }
+        ],
+        mass: [
+            { id: "kg", label: "Kilograms (kg)", factor: 1 },
+            { id: "g", label: "Grams (g)", factor: 0.001 },
+            { id: "mg", label: "Milligrams (mg)", factor: 0.000001 },
+            { id: "lb", label: "Pounds (lb)", factor: 0.45359237 },
+            { id: "oz", label: "Ounces (oz)", factor: 0.028349523125 }
+        ],
+        volume: [
+            { id: "l", label: "Liters (L)", factor: 1 },
+            { id: "ml", label: "Milliliters (mL)", factor: 0.001 },
+            { id: "m3", label: "Cubic meters (m³)", factor: 1000 },
+            { id: "gal", label: "US gallons (gal)", factor: 3.785411784 },
+            { id: "cup", label: "US cups (cup)", factor: 0.2365882365 }
+        ],
+        temperature: [
+            { id: "c", label: "Celsius (°C)" },
+            { id: "f", label: "Fahrenheit (°F)" },
+            { id: "k", label: "Kelvin (K)" }
+        ]
+    };
 
     /* =====================
        Safe Evaluator (Math.js)
@@ -78,6 +109,78 @@ document.addEventListener("DOMContentLoaded", () => {
         t.textContent = msg;
         t.classList.add("show");
         setTimeout(() => t.classList.remove("show"), 2400);
+    };
+
+    window.updateUnitOptions = () => {
+        const category = document.getElementById("unitCategory").value;
+        const units = unitDefinitions[category];
+        ["unitFrom", "unitTo"].forEach((id, index) => {
+            const select = document.getElementById(id);
+            select.replaceChildren(...units.map(unit => {
+                const option = document.createElement("option");
+                option.value = unit.id;
+                option.textContent = unit.label;
+                return option;
+            }));
+            select.selectedIndex = Math.min(index, units.length - 1);
+        });
+        document.getElementById("unitResult").textContent = "";
+    };
+
+    window.toggleUnitConverter = () => {
+        const panel = document.getElementById("unitConverter");
+        const isOpen = panel.classList.toggle("open");
+        document.getElementById("unitConverterBtn").setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+            const amount = Number(display.value);
+            document.getElementById("unitAmount").value = display.value && Number.isFinite(amount) ? String(amount) : "";
+            document.getElementById("unitAmount").focus();
+        }
+    };
+
+    window.convertUnits = () => {
+        const amount = Number(document.getElementById("unitAmount").value);
+        if (!document.getElementById("unitAmount").value || !Number.isFinite(amount)) {
+            playError();
+            showToast("Enter a valid amount");
+            return;
+        }
+
+        const category = document.getElementById("unitCategory").value;
+        const from = document.getElementById("unitFrom").value;
+        const to = document.getElementById("unitTo").value;
+        let result;
+
+        if (category === "temperature") {
+            const celsius = from === "c" ? amount
+                : from === "f" ? (amount - 32) * 5 / 9
+                : amount - 273.15;
+            result = to === "c" ? celsius
+                : to === "f" ? celsius * 9 / 5 + 32
+                : celsius + 273.15;
+        } else {
+            const units = unitDefinitions[category];
+            const fromUnit = units.find(unit => unit.id === from);
+            const toUnit = units.find(unit => unit.id === to);
+            result = amount * fromUnit.factor / toUnit.factor;
+        }
+
+        if (!Number.isFinite(result)) {
+            playError();
+            showToast("Conversion is out of range");
+            return;
+        }
+
+        const formatted = Number(result.toPrecision(12)).toString();
+        const symbols = { l: "L", c: "°C", f: "°F" };
+        const fromSymbol = symbols[from] || from;
+        const toSymbol = symbols[to] || to;
+        document.getElementById("unitResult").textContent = `${amount} ${fromSymbol} = ${formatted} ${toSymbol}`;
+        addToHistory(`${amount} ${fromSymbol} → ${toSymbol}`, formatted);
+        display.value = formatted;
+        updatePreview();
+        showToast(`${amount} ${fromSymbol} = ${formatted} ${toSymbol}`);
+        playClick();
     };
 
     /* =====================
@@ -567,6 +670,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================== */
     initTheme();
     loadHistory();
+    window.updateUnitOptions();
     display.addEventListener("input", updatePreview);
 
 });

@@ -125,11 +125,44 @@
                 <span class="tool-icon">◇</span>
                 <span>Convert $</span>
             </button>
+            <button class="tool-btn" onclick="toggleUnitConverter()" aria-expanded="false" aria-controls="unitConverter" id="unitConverterBtn">
+                <span class="tool-icon">⇄</span>
+                <span>Units</span>
+            </button>
             <button class="tool-btn" onclick="downloadHistory()">
                 <span class="tool-icon">↓</span>
                 <span>Export</span>
             </button>
         </div>
+
+        <section class="unit-converter" id="unitConverter" aria-label="Unit converter">
+            <div class="section-label">UNIT CONVERTER</div>
+            <label class="unit-field">
+                <span>Category</span>
+                <select id="unitCategory" onchange="updateUnitOptions()">
+                    <option value="length">Length</option>
+                    <option value="mass">Mass</option>
+                    <option value="volume">Volume</option>
+                    <option value="temperature">Temperature</option>
+                </select>
+            </label>
+            <label class="unit-field">
+                <span>Amount</span>
+                <input id="unitAmount" type="number" step="any" inputmode="decimal" placeholder="Enter an amount">
+            </label>
+            <div class="unit-pair">
+                <label class="unit-field">
+                    <span>From</span>
+                    <select id="unitFrom"></select>
+                </label>
+                <label class="unit-field">
+                    <span>To</span>
+                    <select id="unitTo"></select>
+                </label>
+            </div>
+            <button class="unit-convert-btn" type="button" onclick="convertUnits()">Convert</button>
+            <output class="unit-result" id="unitResult" aria-live="polite"></output>
+        </section>
 
         <!-- Graph -->
         <div class="graph-section" id="graphSection" style="display:none;">

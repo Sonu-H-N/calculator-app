@@ -1,7 +1,7 @@
 {
   "name": "CALC — Advanced Scientific Calculator",
   "short_name": "CALC",
-  "description": "Scientific calculator with graphing, voice input, currency conversion, step-by-step AI solve, and calculation history.",
+  "description": "Scientific calculator with graphing, voice input, unit and currency conversion, step-by-step AI solve, and calculation history.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
